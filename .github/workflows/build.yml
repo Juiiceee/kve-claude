@@ -37,7 +37,7 @@ jobs:
       - name: Decide whether to build
         id: decide
         env:
-          IMAGE: ghcr.io/${{ github.repository_owner }}/apogee-claude:${{ steps.apogee.outputs.version }}
+          IMAGE: ghcr.io/juiiceee/apogee-claude:${{ steps.apogee.outputs.version }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%u)" = 1 ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
@@ -62,8 +62,8 @@ jobs:
           build-args: |
             APOGEE_IMAGE=ghcr.io/juiiceee/apogee:${{ steps.apogee.outputs.version }}
           tags: |
-            ghcr.io/${{ github.repository_owner }}/apogee-claude:${{ steps.apogee.outputs.version }}
-            ghcr.io/${{ github.repository_owner }}/apogee-claude:latest
+            ghcr.io/juiiceee/apogee-claude:${{ steps.apogee.outputs.version }}
+            ghcr.io/juiiceee/apogee-claude:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.description=Apogee with Claude Code inside, for the claude_cli AI provider
