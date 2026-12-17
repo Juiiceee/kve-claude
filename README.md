@@ -31,7 +31,7 @@ Apogee's AI features (label scan, food pairing) normally use an API key: Anthrop
 - **Always up to date.** A GitHub Action checks every night and rebuilds when Apogee has a new release, and every Monday anyway for a newer Claude Code.
 - **No credentials in the image.** You sign in to Claude yourself, once, inside your container. The session stays in a volume on your machine.
 
-Using an API key? You do not need this image: take the [official one](https://github.com/Juiiceee/apogee#quick-start), it is about 5 MB.
+Using an API key? You do not need this image: take the [official one](https://github.com/Juiiceee/apogee#quick-start), it is about 3 MB.
 
 ## Install
 
