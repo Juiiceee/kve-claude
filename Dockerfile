@@ -24,7 +24,9 @@ RUN curl -fsSL https://claude.ai/install.sh | bash \
 
 USER root
 COPY --from=kve /apogee /usr/local/bin/kve
-RUN mkdir -p /data /claude && chown app:app /data /claude
+# The old command must still exist: Portainer's "Recreate" keeps the entrypoint of the container it replaces.
+RUN ln -s kve /usr/local/bin/apogee \
+ && mkdir -p /data /claude && chown app:app /data /claude
 
 USER app
 # Defaults under the old names of Kve (Apogee): a KVE_* or APOGEE_* variable set by the user wins over them.
