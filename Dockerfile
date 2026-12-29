@@ -1,10 +1,10 @@
-# Apogee with Claude Code inside, for the `claude_cli` AI provider.
-# The Apogee binary comes untouched from the official image; this image only adds Claude Code.
+# Kve with Claude Code inside, for the `claude_cli` AI provider.
+# The Kve binary comes untouched from the official image; this image only adds Claude Code.
 # It contains no Claude credentials: you sign in once inside the container, and the session
 # lives in the /claude volume.
 
-ARG APOGEE_IMAGE=ghcr.io/juiiceee/apogee:latest
-FROM ${APOGEE_IMAGE} AS apogee
+ARG KVE_IMAGE=ghcr.io/juiiceee/kve:latest
+FROM ${KVE_IMAGE} AS kve
 
 FROM debian:bookworm-slim
 
@@ -23,10 +23,11 @@ RUN curl -fsSL https://claude.ai/install.sh | bash \
  && /home/app/.local/bin/claude --version
 
 USER root
-COPY --from=apogee /apogee /usr/local/bin/apogee
+COPY --from=kve /apogee /usr/local/bin/kve
 RUN mkdir -p /data /claude && chown app:app /data /claude
 
 USER app
+# Defaults under the old names of Kve (Apogee): a KVE_* or APOGEE_* variable set by the user wins over them.
 ENV HOME=/home/app \
     PATH=/home/app/.local/bin:$PATH \
     APOGEE_DATA_DIR=/data \
@@ -37,5 +38,5 @@ ENV HOME=/home/app \
 
 EXPOSE 8096
 VOLUME ["/data", "/claude"]
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["apogee", "healthcheck"]
-ENTRYPOINT ["apogee"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["kve", "healthcheck"]
+ENTRYPOINT ["kve"]

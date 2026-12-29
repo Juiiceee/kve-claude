@@ -1,5 +1,5 @@
-# Builds ghcr.io/<owner>/apogee-claude from the latest Apogee release.
-# Runs every day: it rebuilds when Apogee has a new release, and every Monday anyway
+# Builds ghcr.io/<owner>/kve-claude from the latest Kve release.
+# Runs every day: it rebuilds when Kve has a new release, and every Monday anyway
 # to pick up a newer Claude Code.
 name: Build
 
@@ -21,12 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Latest Apogee release
-        id: apogee
+      - name: Latest Kve release
+        id: kve
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh release view --repo Juiiceee/apogee --json tagName --jq .tagName)
+          tag=$(gh release view --repo Juiiceee/kve --json tagName --jq .tagName)
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/login-action@v3
@@ -38,7 +38,7 @@ jobs:
       - name: Decide whether to build
         id: decide
         env:
-          IMAGE: ghcr.io/juiiceee/apogee-claude:${{ steps.apogee.outputs.version }}
+          IMAGE: ghcr.io/juiiceee/kve-claude:${{ steps.kve.outputs.version }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%u)" = 1 ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
@@ -61,12 +61,15 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
-            APOGEE_IMAGE=ghcr.io/juiiceee/apogee:${{ steps.apogee.outputs.version }}
+            KVE_IMAGE=ghcr.io/juiiceee/kve:${{ steps.kve.outputs.version }}
+          # Also under the old name, so that existing installs keep getting the updates.
           tags: |
-            ghcr.io/juiiceee/apogee-claude:${{ steps.apogee.outputs.version }}
+            ghcr.io/juiiceee/kve-claude:${{ steps.kve.outputs.version }}
+            ghcr.io/juiiceee/kve-claude:latest
+            ghcr.io/juiiceee/apogee-claude:${{ steps.kve.outputs.version }}
             ghcr.io/juiiceee/apogee-claude:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Apogee with Claude Code inside, for the claude_cli AI provider
+            org.opencontainers.image.description=Kve with Claude Code inside, for the claude_cli AI provider
             org.opencontainers.image.licenses=AGPL-3.0-or-later
-            org.opencontainers.image.version=${{ steps.apogee.outputs.version }}
+            org.opencontainers.image.version=${{ steps.kve.outputs.version }}

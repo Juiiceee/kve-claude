@@ -1,16 +1,16 @@
-# Apogee with Claude Code: docker compose up -d, sign in once (see README), then open http://<machine>:8096
+# Kve with Claude Code: docker compose up -d, sign in once (see README), then open http://<machine>:8096
 services:
-  apogee:
-    image: ghcr.io/juiiceee/apogee-claude:latest
-    container_name: apogee
+  kve:
+    image: ghcr.io/juiiceee/kve-claude:latest
+    container_name: kve
     restart: unless-stopped
     ports:
       - "8096:8096"
     volumes:
-      # Apogee data. A folder on this machine must belong to uid 1000 (the first user on a Pi).
+      # Kve data. A folder on this machine must belong to uid 1000 (the first user on a Pi).
       - ./data:/data
       # Claude Code session, created by the sign-in below. Keep it: it survives updates.
       - ./claude:/claude
     environment:
-      APOGEE_LANG: fr
-      # Every other Apogee variable works as usual: see the README of Juiiceee/apogee.
+      KVE_LANG: fr
+      # Every other Kve variable works as usual: see the README of Juiiceee/kve.
